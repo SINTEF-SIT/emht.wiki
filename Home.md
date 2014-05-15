@@ -6,6 +6,6 @@ This prototype is mainly used in the FP7 OPTET project for assessing trust conce
 
 This wiki includes the following documentation:
 
-Software Architecture and API Documentation
+[[Software Architecture and API Documentation|software-documentation]]
 
-Software Installation and usage Documentation
+[[Software Installation and Usage  | software-usage]]
