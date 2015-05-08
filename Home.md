@@ -8,7 +8,7 @@ This wiki includes the following documentation:
 
 [[Application Description | app-description]]
 
-[[Software Installation | software-installation]]
+[[Software Installation and technical details | software-installation]]
 
 [[Software Architecture | software-architecture]]
 
