@@ -1,3 +1,9 @@
+### Login
+
+When opening the application, users must enter credentials provided by an administrator, which is the only person that can add attendants (users) into the database. After a successful login, users are redirected to the EMHT dashboard.
+
+### General usage and workflow
+
 The usage of the EMHT is driven by the workflow of the Alarm Central attendants when handling incoming emergency alarms. The workflow stages (Alarm Receipt, Registration, Assessment and Closing) are reflected in the web application GUI by the presence of a different pane for each stage, and the highlighting of a pane in accord to the current stage of the alarm handling.
 
 ![The overview of the EMHT](https://github.com/SINTEF-SIT/emht/blob/master/wiki_resources/AALWholePic.png)
