@@ -40,7 +40,36 @@ There is an object list with the open alarms. I do not remember at the moment wh
 
 #### Authentication
 
+The `Authentication` class resides in the `core.auth` package, and is used with the Play framework `@Security.Authenticated` annotation. This annotation can be used on any controller class or controller method that requires a user to be authenticated in order to access it.
+
+Example usage:
+
+```
+@Security.Authenticated(Authorization.Authorized.class)
+public static Result someEndpoint() {
+    return ok();
+}
+```
+
+If the authentication check fails, a `redirect()` will be triggered and the user will be redirected to the `/login` endpoint.
+
+Additionally, the login form and login method as well as support methods for secure password generation, verification and storage are located in this class.
+
 #### Authorization
+
+The `Authorization` class resides in the `core.auth` package, and houses the Authorization class used by the Play Framework `@Security.Authenticated` annotation. It also provides an additional annotation called `@Authorization.PrivilegeLevel`. This annotation checks the logged in, or API-key authenticated user's role, to determine if a user has sufficient privileges to access a certain controller.
+
+Example usage:
+
+```
+@Security.Authenticated(Authorization.Authorized.class)
+@Authorization.PrivilegeLevel(level = Authorization.FIELD_OPERATOR)
+public static Result someEndpoint() {
+    return ok();
+}
+```
+
+The privilege levels are assessed using a minimum level approach, meaning that all higher access roles like `Attendant` or `Administrator` will also be able to access this controller.
 
 #### Events
 
