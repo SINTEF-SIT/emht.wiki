@@ -83,9 +83,40 @@ The components in the event system are:
 - `EventHandler` (Main event engine)
 - `EventListener` (Interface that other classes must implement in order to receive Event notifications)
 
+The main component of the event system is the `EventHandler` which runs a singleton using reactor pattern (single thread + event queue + event handler dispatching).
 
+The general flow of signaling new Events and how they are propagated is illustrated below:
+
+![Event Flow](https://raw.githubusercontent.com/SINTEF-SIT/emht/master/wiki_resources/event_flow.png)
+
+The different event types as of the time of writing are:
+
+- ALARM_ASSESSMENT_SET
+- ALARM_ASSIGNED
+- ALARM_NEW
+- ALARM_DELETE
+- ALARM_LOCATION_VERIFIED
+- ALARM_PATIENT_SET
+- ALARM_FIELD_ASSESSMENT_SET
+- ALARM_OPEN_EXPIRED
+- ALARM_RESOLUTION_EXPIRED
+- ALARM_EXTERNAL_FOLLOWUP_NOTIFY
+- ALARM_CLOSED
+- ALARM_DISPATCHED
+- ALARM_FINISHED
+- PATIENT_NEW
+- MONITOR_STATISTICS
+- SYSTEM_SHUTDOWN
+
+Not all these events are actually triggered, but the event types are still available if they are to come to use later on during development. The events are usually triggered by controllers, whenever an alarm is created or assigned etc. But some are triggered from other sources, like `ALARM_OPEN_EXPIRED` which is triggered from either a local or external monitor.
+
+The `SYSTEM_SHUTDOWN` and `MONITOR_STATISTICS` are special events. The first indicates that the system is about to shut down, allowing event listeners to gracefully shutdown periodic jobs or threads. The latter signals the `MyWebSocketManager` class to fetch the current `MonitorStatistics` object from the running `Monitor` and send statistics to the connected clients using websockets.
+
+It is worth to mention that the `MyWebSocketManager` class itself is registered as an `EventListener` to the `EventHandler` singleton, and will signal the appropriate data to connected clients regardless of if a monitor is connected (with the exception of `ALARM_OPEN_EXPIRED` and `ALARM_RESOLUTION_EXPIRED` which must be signaled from a `Monitor` that keeps track of these timers.
 
 #### Global
+
+The `Global` class it the Play Framework class for keeping references to objects we want to have globally accessible. Additionally, it exposes hooks for operations to be run on application startup and application shutdown. Database initialization, event handler initialization and potential monitor initialization is performed during the `onStart` method call. The `SYSTEM_SHUTDOWN` event is triggered during the latter.
 
 #### WebSocket Manager
 
