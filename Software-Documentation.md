@@ -118,6 +118,16 @@ The `Event` object itself has three nullable arguments, in addition to the `Even
 
 The Event object also has a timestamp from when the event was generated.
 
+Example usage:
+
+```
+// Trigger a new alarm event
+EventHandler.dispatch(new Event(EventType.ALARM_NEW, alarmObject, null, null));
+
+// Trigger an alarm closed event
+EventHandler.dispatch(new Event(EventTyoe.ALARM_CLOSED, alarmObject, null, null));
+```
+
 #### Global
 
 The `Global` class is the Play Framework class for keeping references to objects we want to have globally accessible. Additionally, it exposes hooks for operations to be run on application startup and application shutdown. Database initialization, event handler initialization and potential monitor initialization is performed during the `onStart` method call. The `SYSTEM_SHUTDOWN` event is triggered during the latter.
