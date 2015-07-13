@@ -120,7 +120,7 @@ The Event object also has a timestamp from when the event was generated.
 
 #### Global
 
-The `Global` class it the Play Framework class for keeping references to objects we want to have globally accessible. Additionally, it exposes hooks for operations to be run on application startup and application shutdown. Database initialization, event handler initialization and potential monitor initialization is performed during the `onStart` method call. The `SYSTEM_SHUTDOWN` event is triggered during the latter.
+The `Global` class is the Play Framework class for keeping references to objects we want to have globally accessible. Additionally, it exposes hooks for operations to be run on application startup and application shutdown. Database initialization, event handler initialization and potential monitor initialization is performed during the `onStart` method call. The `SYSTEM_SHUTDOWN` event is triggered during the latter.
 
 It can also be a good place to register event listeners manually, instead of having objects register theirselves as event listeners from the constructor.
 
@@ -133,6 +133,34 @@ The WebSocketManager runs as a singleton, and is registered as an `EventListener
 The WebSocketManager has three basic event handlers, which correspond to the events that the system might produce as of the time of writing. These are `handleAlarmEvent()`, `handleStatsEvent()` and `handlePatientEvent()`. The only two event handlers that are actually used (currently) are the alarm and stats events.
 
 #### Google Cloud Messaging
+
+The `GoogleCloudMessaging` class facilitates communication through push notifications to the Android application used by mobile caretakers. This functionality requires an API key for the application to use, which is located in the configuration file `application.conf`. The API Key is fetched and put into `Global` during application startup.
+
+In order to send push notifications to a field operator, the `AlarmAttendant` object of that user must have the `gcmRegId` (Google Cloud Messaging Registration ID) field set in the database. If the value of this field is `null`, no message can be dispatched.
+
+Mobile care takers will have this field set using a controller method in `Application` called `setGcmRegId`,
+in which the payload contains the registration ID provided by google on the device in question. The registration ID is then set on the `AlarmAttendant` object of the currently logged in user.
+
+Example usage:
+```
+// Will trigger the Android app to fetch the new alarm from the database
+GoogleCloudMessaging.dispatchAlarm(someAlarmAttendant);
+```
+
+To add additional messages, implement a new method in the `GoogleCloudMessaging` class:
+
+```
+public static F.Promise<WS.Response> someMessage(AlarmAttendant fieldOperator, String message) {
+    ObjectNode payload = Json.newObject();
+    ArrayNode regIds = payload.putArray("registration_ids");
+    regIds.add(fieldOperator.gcmRegId);
+    ObjectNode data = Json.newObject();
+    data.put("message", message);
+    payload.put("data", data);
+
+    return pushMessage(payload);
+}
+```
 
 #### Controllers
 
