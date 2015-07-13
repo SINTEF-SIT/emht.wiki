@@ -114,11 +114,23 @@ The `SYSTEM_SHUTDOWN` and `MONITOR_STATISTICS` are special events. The first ind
 
 It is worth to mention that the `MyWebSocketManager` class itself is registered as an `EventListener` to the `EventHandler` singleton, and will signal the appropriate data to connected clients regardless of if a monitor is connected (with the exception of `ALARM_OPEN_EXPIRED` and `ALARM_RESOLUTION_EXPIRED` which must be signaled from a `Monitor` that keeps track of these timers.
 
+The `Event` object itself has three nullable arguments, in addition to the `EventType` which is required. These are the `Alarm`, `AlarmAttendant` and `Patient` arguments. For the most part, all events will have an associated alarm, but not necessarily the other values. The listening methods are required to do filtering based on event type themselves, in order to call either `getAlarm()`, `getAttendant()` or `getPatient()` accordingly, to get the related event data.
+
+The Event object also has a timestamp from when the event was generated.
+
 #### Global
 
 The `Global` class it the Play Framework class for keeping references to objects we want to have globally accessible. Additionally, it exposes hooks for operations to be run on application startup and application shutdown. Database initialization, event handler initialization and potential monitor initialization is performed during the `onStart` method call. The `SYSTEM_SHUTDOWN` event is triggered during the latter.
 
+It can also be a good place to register event listeners manually, instead of having objects register theirselves as event listeners from the constructor.
+
 #### WebSocket Manager
+
+The `MyWebSocketManager` class resides in the `core` package and is responsible for handling all websocket transports to and from a client. The only WebSocket related method that resides outside this class is the actual handshaking between a client (user) and the back end. This controller is listed at the bottom of the `Application` controller class, and keeps track of which logged in user initiated the WebSocket request, allowing identification of users.
+
+The WebSocketManager runs as a singleton, and is registered as an `EventListener` to the `EventHandler`. It uses an internal map between event type and a string, in order to translate `EventType` into an `action` string that is passed along to the user as a JSON object.
+
+The WebSocketManager has three basic event handlers, which correspond to the events that the system might produce as of the time of writing. These are `handleAlarmEvent()`, `handleStatsEvent()` and `handlePatientEvent()`. The only two event handlers that are actually used (currently) are the alarm and stats events.
 
 #### Google Cloud Messaging
 
