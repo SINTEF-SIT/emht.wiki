@@ -63,7 +63,7 @@ Example usage:
 
 ```
 @Security.Authenticated(Authorization.Authorized.class)
-@Authorization.PrivilegeLevel(level = Authorization.FIELD_OPERATOR)
+@Authorization.PrivilegeLevel(Authorization.FIELD_OPERATOR)
 public static Result someEndpoint() {
     return ok();
 }
@@ -72,6 +72,18 @@ public static Result someEndpoint() {
 The privilege levels are assessed using a minimum level approach, meaning that all higher access roles like `Attendant` or `Administrator` will also be able to access this controller.
 
 #### Events
+
+The EMHT Application implements a central event handler that notify potential event listeners whenever certain events are triggered in the system. The related classes for Event support reside in the `core.event` package.
+
+The components in the event system are:
+
+- `Event` (Abstract)
+- `MonitorEvent` (Subclass of `Event`)
+- `EventType` (Enum)
+- `EventHandler` (Main event engine)
+- `EventListener` (Interface that other classes must implement in order to receive Event notifications)
+
+
 
 #### Global
 
