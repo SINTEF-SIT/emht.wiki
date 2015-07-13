@@ -5,24 +5,24 @@
 #### Back end
 - Core components
     * Auth
-        + [Authentication](/Software-Documentation/core/auth/authentication)
-        + [Authorization](/Software-Documentation/core/auth/authorization)
-    * [Event](/Software-Documentation/core/event)
-    * [Global](/Software-Documentation/core/global)
-    * [WebSockets](/Software-Documentation/core/websockets)
-    * [Google Cloud Messaging](/Software-Documentation/core/gcm)
-- [Controllers](/Software-Documentation/controllers)
-- [Models](/Software-Documentation/models)
-- [Monitors](/Software-Documentation/monitors)
+        + [Authentication](/Software-Documentation#authentication)
+        + [Authorization](/Software-Documentation#authorization)
+    * [Event](/Software-Documentation#event)
+    * [Global](/Software-Documentation#global)
+    * [WebSockets](/Software-Documentation#websocket-manager)
+    * [Google Cloud Messaging](/Software-Documentatio#google-cloud-messaging)
+- [Controllers](/Software-Documentation#controllers)
+- [Models](/Software-Documentation#models)
+- [Monitors](/Software-Documentation#monitors)
 
 #### Front end
 
-- [Alarms](/Software-Documentation/client/alarms)
-- [Patient](/Software-Documentation/client/patient)
-- [Assessment](/Software-Documentation/client/assessment)
-- [Map](/Software-Documentation/client/map)
-- [Actions](/Software-Documentation/client/actions)
-- [WebSockets](/Software-Documentation/client/websockets)
+- [Alarms](/Software-Documentation#alarms)
+- [Patient](/Software-Documentation#patient)
+- [Assessment](/Software-Documentation#assessment)
+- [Map](/Software-Documentation#map)
+- [Actions](/Software-Documentation#actions)
+- [WebSocket](/Software-Documentation#client-websocket)
 
 ### Overview
 
@@ -68,4 +68,4 @@ There is an object list with the open alarms. I do not remember at the moment wh
 
 #### Actions
 
-#### Client WebSockets
+#### Client WebSocket
