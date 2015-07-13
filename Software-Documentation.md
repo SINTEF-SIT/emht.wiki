@@ -114,7 +114,7 @@ The `SYSTEM_SHUTDOWN` and `MONITOR_STATISTICS` are special events. The first ind
 
 It is worth to mention that the `MyWebSocketManager` class itself is registered as an `EventListener` to the `EventHandler` singleton, and will signal the appropriate data to connected clients regardless of if a monitor is connected (with the exception of `ALARM_OPEN_EXPIRED` and `ALARM_RESOLUTION_EXPIRED` which must be signaled from a `Monitor` that keeps track of these timers.
 
-The `Event` object itself has three nullable arguments, in addition to the `EventType` which is required. These are the `Alarm`, `AlarmAttendant` and `Patient` arguments. For the most part, all events will have an associated alarm, but not necessarily the other values. The listening methods are required to do filtering based on event type themselves, in order to call either `getAlarm()`, `getAttendant()` or `getPatient()` accordingly, to get the related event data.
+The `Event` object itself has three nullable arguments, in addition to the `EventType` which is required. These are the `Alarm`, `AlarmAttendant` and `Patient` arguments. For the most part, all events will have an associated alarm, but not necessarily the other values. The registered listener classes are required to do filtering based on event type themselves, in order to call either `getAlarm()`, `getAttendant()` or `getPatient()` accordingly, to get the related event data.
 
 The Event object also has a timestamp from when the event was generated.
 
