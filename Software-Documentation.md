@@ -125,7 +125,7 @@ Example usage:
 EventHandler.dispatch(new Event(EventType.ALARM_NEW, alarmObject, null, null));
 
 // Trigger an alarm closed event
-EventHandler.dispatch(new Event(EventTyoe.ALARM_CLOSED, alarmObject, null, null));
+EventHandler.dispatch(new Event(EventType.ALARM_CLOSED, alarmObject, null, null));
 ```
 
 #### Global
