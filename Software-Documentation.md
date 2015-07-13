@@ -5,24 +5,24 @@
 #### Back end
 - Core components
     * Auth
-        + [Authentication](/Software-Documentation#authentication)
-        + [Authorization](/Software-Documentation#authorization)
-    * [Event](/Software-Documentation#event)
-    * [Global](/Software-Documentation#global)
-    * [WebSockets](/Software-Documentation#websocket-manager)
-    * [Google Cloud Messaging](/Software-Documentatio#google-cloud-messaging)
-- [Controllers](/Software-Documentation#controllers)
-- [Models](/Software-Documentation#models)
-- [Monitors](/Software-Documentation#monitors)
+        + [Authentication](#authentication)
+        + [Authorization](#authorization)
+    * [Event](#event)
+    * [Global](#global)
+    * [WebSockets](#websocket-manager)
+    * [Google Cloud Messaging](#google-cloud-messaging)
+- [Controllers](#controllers)
+- [Models](#models)
+- [Monitors](#monitors)
 
 #### Front end
 
-- [Alarms](/Software-Documentation#alarms)
-- [Patient](/Software-Documentation#patient)
-- [Assessment](/Software-Documentation#assessment)
-- [Map](/Software-Documentation#map)
-- [Actions](/Software-Documentation#actions)
-- [WebSocket](/Software-Documentation#client-websocket)
+- [Alarms](#alarms)
+- [Patient](#patient)
+- [Assessment](#assessment)
+- [Map](#map)
+- [Actions](#actions)
+- [WebSocket](#client-websocket)
 
 ### Overview
 
