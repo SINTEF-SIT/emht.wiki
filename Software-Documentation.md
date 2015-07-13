@@ -7,7 +7,7 @@
     * Auth
         + [Authentication](#authentication)
         + [Authorization](#authorization)
-    * [Event](#event)
+    * [Events](#events)
     * [Global](#global)
     * [WebSockets](#websocket-manager)
     * [Google Cloud Messaging](#google-cloud-messaging)
