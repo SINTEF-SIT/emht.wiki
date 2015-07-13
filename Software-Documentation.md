@@ -148,7 +148,7 @@ The `GoogleCloudMessaging` class facilitates communication through push notifica
 
 In order to send push notifications to a field operator, the `AlarmAttendant` object of that user must have the `gcmRegId` (Google Cloud Messaging Registration ID) field set in the database. If the value of this field is `null`, no message can be dispatched.
 
-Mobile care takers will have this field set using a controller method in `Application` called `setGcmRegId`,
+Mobile care takers will have this field set using a controller method in `AttendantController` called `setGcmRegId`,
 in which the payload contains the registration ID provided by google on the device in question. The registration ID is then set on the `AlarmAttendant` object of the currently logged in user.
 
 Example usage:
