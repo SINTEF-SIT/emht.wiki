@@ -73,6 +73,28 @@ public static Result someEndpoint() {
 
 The privilege levels are assessed using a minimum level approach, meaning that all higher access roles like `Attendant` or `Administrator` will also be able to access this controller.
 
+Currently, the privilege level annotation is only added to a few controllers since this is a prototype after all, and it will make it harder to perform AD-hoc requests when applied.
+
+The different access roles are:
+
+- `ADMINISTRATOR` (0)
+- `API_FULL` (1)
+- `ATTENDANT` (2)
+- `FIELD_OPERATOR` (3)
+- `API_MEDIUM` (4)
+- `API_BASIC` (5)
+
+There is at the moment no clearly defined thresholds implemented for which access level is supposed to have access to what. This can be modified accordingly, as maintainers of the EMHT prototype see fit. But because of the way the access levels work, it is on a baseline level. That means that setting the privilege level to lets say a `FIELD_OPERATOR` will restrict access to those users with a `role` field value of `3` or _lower_.
+
+The main access restrictions that are in place currently are:
+
+- `attendants` which has an `ADMINISTRATOR` level
+- `assignAlarmFromJson` which has an `ATTENDANT` level
+- `alarmsAssignedToMe` which has a `FIELD_OPERATOR` level
+- `allOpenAlarmsAsJson` which has a `API_MEDIUM` level
+
+These are primarily annotated for testing porposes, and do not necessarily reflect what a production level application would have (in which all controllers would have an authorization level).
+
 #### Events
 
 The EMHT Application implements a central event handler that notify potential event listeners whenever certain events are triggered in the system. The related classes for Event support reside in the `core.event` package.
@@ -199,7 +221,20 @@ All the main routes have their controllers in the `Application` controller. This
 
 The Attendant controller is mainly responsible for creating and deleting users and API keys. It additionally serves the purpose as to update the Google Cloud Messaging registration ID for the mobile care takers using the Android app. Google provides a registration ID for the application on the device in question, which must be stored on the user object in order to transmit push notifications to the devices. This endpoint is simply called `setGcmRegId` and only requires the registration ID as a payload, setting the ID on the currently logged in user.
 
-API Key users have no real function yet, but a simple API key authentication mechanism is in place. It is connected to AlarmAttendant objects, så in order to create an API key, there must already exist an AlarmAttendant with the proper role the user is intended to have. Creating the API key itself is then just a simple generator function in the `/attendants` administration panel.
+API Key users have no real function yet, but a simple API key authentication mechanism is in place. It is connected to AlarmAttendant objects, so in order to create an API key, there must already exist an AlarmAttendant with the proper role the user is intended to have. Creating the API key itself is then just a simple generator function in the `/attendants` administration panel.
+
+This is due to the way that `AlarmAttendant` objects are set to be the user objects, and in order to extract access level and entity name, it was the easiest and fastest approach. To create a new API key, first create a new `AlarmAttendant` from the `/attendants` dashboard, and select one of the `API_*` levels as a role. Then select the newly created user object from the API Key form dropdown and select `Create`.
+
+Now that user, given that he has the proper permissions set by the controller, should be able to access an endpoint by providing the following header `Authorization: Bearer <api_key>`.
+
+Example request from API Key user:
+
+```
+POST /some/endpoint
+Authorization: Bearer abcdef1234576890
+
+{"data": "value"}
+```
 
 **ComponentReading Controller**
 
@@ -258,7 +293,7 @@ public static Result someEndpointController(Long alarmId) {
 }
 ```
 
-One final note regarding `Alarm` is indeed the `notes` field. Due to how the intended use of this field is, notes should never be directly written to the field. Instead, use the provided `setNotes()` method of the `Alarm` object, which will append new notes with timestamp and username.
+One final note regarding `Alarm` is the `notes` field. Due to how the intended use of this field is, notes should never be directly written to the model field. Instead, use the provided `setNotes()` method of the `Alarm` object, which will append new notes with timestamp and username.
 
 #### Monitors
 
@@ -293,6 +328,10 @@ The IBM Monitor is configurable from the configuration file `application.conf` w
 To implement a new custom monitor, simply extend the `AbstractMonitor` class, and swap out either the `IBMMonitor` or `LocalMonitor` in `Global`'s `onStart()` method, and register the new monitor as an event listener to the `EventHandler`.
 
 ### Front end
+
+Below is a somewhat simplified activity flow from when an alarm arrives, to when an alarm attendant closes the alarm. Notes fields in bold are module objects, and italics are fields, or public/private method calls.
+
+![Front End Activity Flow](https://raw.githubusercontent.com/SINTEF-SIT/emht/master/wiki_resources/frontend_flow.png)
 
 #### Alarms
 
