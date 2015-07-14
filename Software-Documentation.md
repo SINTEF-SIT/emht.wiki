@@ -242,6 +242,22 @@ This will trigger a check to determine the misbehaviour type id, and fire either
 
 **Alarm**
 
+Most of the models are quite self-explanatory, but the `Alarm` model is the core of the EMHT application, and thus needs a little deeper explanation.
+
+Alarm objects contain all relevant information of an incident, and keep references to other model objects as well as internal state. This state is based on the values of the different fields, like the timestamps, `finished` flag, `expired` flag an so forth. The model itself does not have any helper methods that determine this state, but is something that should be added in further development. Additionally, the Alarm model has some helper methods regarding alarm assignment, save and followup etc. These make use of a method called `updateFromDummy`, which assesses the values of the provided `Alarm` instance, and decides what to do based on the potential differences between the state in the database and the provided instance.
+
+All models have a static method called `toJson()`, which is helpful when returning HTTP responses from the different endpoint controllers. Foreign key references to other models in turn invoke that particular model's `toJson()` method to fill in the gaps. This allows easy representation of alarms when returning a response:
+
+```
+public static Result someEndpointController(Long alarmId) {
+    Alarm a = Alarm.get(alarmId);
+    // Do some useful operations
+    a.save();
+    
+    return ok(Alarm.toJson(a));
+}
+```
+
 #### Monitors
 
 ### Front end
