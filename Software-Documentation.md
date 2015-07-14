@@ -36,6 +36,8 @@ Another existing soft-state transition happens with the timers controlled by the
 
 There is an object list with the open alarms. I do not remember at the moment why such list was moved to be on memory, but I think that it was due to the usage of either websockets or the timing out of alarms.
 
+Technical details of the workings of the classes and methods are available through JavaDoc and code comments.
+
 ### Back end
 
 #### Authentication
@@ -216,6 +218,23 @@ In order to register a location, the controller uses the currently logged in use
 The controller allows querying of all location entries, all location entries for a particular user, current location of all users or current location of a particular user. It is worth to note that location entries for the `current` controllers are limited to the last 24 hours, to prevent location entries that are stale to populate the map view in the dashboard.
 
 **IBM Controller**
+
+The `IBMController` is needed to provide and endpoint which the external IBM monitor can post its notifications. It exposes a single endpoint called `reportTWBehaviour`, which in the current configuration has the URI `/monitor/external/ibm/reportTWBehaviour`.
+
+This controller is expected to receive a payload from the IBM monitor in the following form:
+
+```
+{
+    "eventName": "someEventName",
+    "eventId": "abcdef1234567890",
+    "time": "MM/dd/YYYY-HH:mm:ss",
+    "misbehaviourTypeId": "LateAssignment" or "LateClosing",
+    "affectedAssetType": "type provided by previous EMHT for this alarm",
+    "affectedAssetId": "id of the alarm in question (provided by EMHT)"
+}
+```
+
+This will trigger a check to determine the misbehaviour type id, and fire either an `ALARM_OPEN_EXPIRED` or `ALARM_RESOLUTION_EXPIRED` event, that will be delivered as notifications to users through WebSockets.
 
 #### Models
 
