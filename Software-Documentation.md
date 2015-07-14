@@ -238,6 +238,26 @@ This will trigger a check to determine the misbehaviour type id, and fire either
 
 #### Models
 
+**Alarm**
+
+**AlarmAttendant**
+
+**Callee**
+
+**Patient**
+
+**FieldOperatorLocation**
+
+**Sensor**
+
+**ComponentReading**
+
+**Assessment**
+
+**NMI**
+
+**ApiKey**
+
 #### Monitors
 
 ### Front end
