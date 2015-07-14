@@ -185,6 +185,8 @@ public static F.Promise<WS.Response> someMessage(AlarmAttendant fieldOperator, S
 
 #### Controllers
 
+The controllers are the core logic handling components of the Play MVC framework. They handle incoming requests, perform validation and return HTTP responses.
+
 The EMHT application has a set of controllers, most of which are located in the main `Application` controller in the `controllers` package. Additionally, there is an `AttendantController`, `ComponentReadingController` and `Location` controller. The only controller located outside the `controllers` package is the IBM external monitor controller, which resides in the `monitor.external.ibm` package.
 
 **Application Controller**
@@ -199,9 +201,19 @@ API Key users have no real function yet, but a simple API key authentication mec
 
 **ComponentReading Controller**
 
+The `ComponentReadingController` is responsible for handling the input of sensor data from arbitrary AAL devices. No physical devices has yet to be implemented and tested with the EMHT application, but for testing purposes, a sensor simulator has been implemented.
 
+The sensor is currently hard-coded to patient with ID 2, but this can be changed by modifying the `ComponentReadingController` class.
+
+To start the simulator, simply perform a GET request to `/component/startSimulator`. In order to stop the simulator again, perform a GET request to `/component/stopSimulator`.
 
 **Location Controller**
+
+The Location controller is responsible for handling mobile caretaker location registration. It also provides helper endpoints for the map view in the attendant dashboard.
+
+In order to register a location, the controller uses the currently logged in user, and only requires a payload in JSON consisting of `latitude` and `longitude` fields. For development and testing purposes, it is possible to circumvent this feature by providing an additional field called `id`, which represent the user that is to be situated at the reported location. This allows for quick location updates by using the request tool of your choice (e.g curl).
+
+The controller allows querying of all location entries, all location entries for a particular user, current location of all users or current location of a particular user. It is worth to note that location entries for the `current` controllers are limited to the last 24 hours, to prevent location entries that are stale to populate the map view in the dashboard.
 
 **IBM Controller**
 
