@@ -258,7 +258,39 @@ public static Result someEndpointController(Long alarmId) {
 }
 ```
 
+One final note regarding `Alarm` is indeed the `notes` field. Due to how the intended use of this field is, notes should never be directly written to the field. Instead, use the provided `setNotes()` method of the `Alarm` object, which will append new notes with timestamp and username.
+
 #### Monitors
+
+Monitors are what provide feedback to the user interface when an alarm has gone too long without being assigned, or resolved. By default the `AbstractMonitor` implements all the different `EventType`'s available from the event system as abstract handler methods, that monitors must implement. Monitors does not necessarily have to perform any action in these handlers, but they must be implemented nonetheless.
+
+There are two types of monitors currently implemented. The first is the `LocalMonitor`, which is a subclass of `AbstractMonitor` which in turn implements the `EventListener` interface. Monitors must also provide a statistics feature, by keeping a reference to a `MonitorStatistics` object that other controllers can query. Currently, statistics are provided to the user interface in a timed interval, which can be adjusted in either the `LocalMonitor` or `IBMMonitor` classes respectively.
+
+The `LocalMonitor` handles and keeps track of the following events:
+
+- New alarm
+- Assign alarm to attendant
+- Dispatch alarm
+- Alarm finished
+- Alarm closed
+
+The `IBMMonitor` is an implementation that takes advantage of a monitoring system from IBM. It is associated with a controller called `IBMController`, which is responsible for exposing a controller handling notifications received from the IBM system. The IBM monitor implements a subset of the `LocalMonitor`'s events, namely:
+
+- New alarm
+- Assign alarm to attendant
+- Dispatch alarm
+- Alarm closed
+
+Since the IBM system does not have a notion of `finished` as it is used in EMHT (where setting the finished flag indicates that a mobile caretaker has completed his assessment and the alarm is ready to be closed by an operator), the monitor handles this event internally. This is to allow updating of statistics regarding average work time for mobile caretakers.
+
+The IBM Monitor is configurable from the configuration file `application.conf` with the following entries:
+
+- `monitor.external.ibm.host` (Full hostname including scheme http:// or https://)
+- `monitor.external.ibm.port` (Port, even if 80)
+- `monitor.external.ibm.endpoint` (Endpoint of the monitor e.g /someEndpoint/reportTWBehaviour)
+- `monitor.external.ibm.timeout` (Timeout in milliseconds when sending POST request to IBM system)
+
+To implement a new custom monitor, simply extend the `AbstractMonitor` class, and swap out either the `IBMMonitor` or `LocalMonitor` in `Global`'s `onStart()` method, and register the new monitor as an event listener to the `EventHandler`.
 
 ### Front end
 
