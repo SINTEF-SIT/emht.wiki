@@ -10,7 +10,7 @@ This wiki includes the following documentation:
 
 [[Software Installation and technical details | software-installation]]
 
-[[Software Architecture | Software-Documentation]]
+[[Software Documentation | Software-Documentation]]
 
 [[API Documentation|api-documentation]]
 
