@@ -238,25 +238,9 @@ This will trigger a check to determine the misbehaviour type id, and fire either
 
 #### Models
 
+![DB Models](https://raw.githubusercontent.com/SINTEF-SIT/emht/master/wiki_resources/alarm_er.png)
+
 **Alarm**
-
-**AlarmAttendant**
-
-**Callee**
-
-**Patient**
-
-**FieldOperatorLocation**
-
-**Sensor**
-
-**ComponentReading**
-
-**Assessment**
-
-**NMI**
-
-**ApiKey**
 
 #### Monitors
 
