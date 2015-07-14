@@ -142,6 +142,17 @@ The WebSocketManager runs as a singleton, and is registered as an `EventListener
 
 The WebSocketManager has three basic event handlers, which correspond to the events that the system might produce as of the time of writing. These are `handleAlarmEvent()`, `handleStatsEvent()` and `handlePatientEvent()`. The only two event handlers that are actually used (currently) are the alarm and stats events.
 
+Example usage:
+
+```
+public void sendSomeDataToAllUsers() {
+    ObjectNode wrapper = Json.newObject();
+    wrapper.put("action", "someAction");
+    wrapper.put("data", "someData");
+    MyWebSocketManager.getInstance().notifyAll(wrapper);
+}
+```
+
 #### Google Cloud Messaging
 
 The `GoogleCloudMessaging` class facilitates communication through push notifications to the Android application used by mobile caretakers. This functionality requires an API key for the application to use, which is located in the configuration file `application.conf`. The API Key is fetched and put into `Global` during application startup.
@@ -173,6 +184,26 @@ public static F.Promise<WS.Response> someMessage(AlarmAttendant fieldOperator, S
 ```
 
 #### Controllers
+
+The EMHT application has a set of controllers, most of which are located in the main `Application` controller in the `controllers` package. Additionally, there is an `AttendantController`, `ComponentReadingController` and `Location` controller. The only controller located outside the `controllers` package is the IBM external monitor controller, which resides in the `monitor.external.ibm` package.
+
+**Application Controller**
+
+All the main routes have their controllers in the `Application` controller. This class also serves the dynamic javascript router, and the WebSockets handshaking endpoint. With the exception of a few endpoints like performing a POST request to `/alarm` to create a new alarm incident, most POST requests are in JSON format. All GET requests except to the `openAlarms`, `login`, `logout` and `authenticate` controllers also return their data as JSON.
+
+**Attendant Controller**
+
+The Attendant controller is mainly responsible for creating and deleting users and API keys. It additionally serves the purpose as to update the Google Cloud Messaging registration ID for the mobile care takers using the Android app. Google provides a registration ID for the application on the device in question, which must be stored on the user object in order to transmit push notifications to the devices. This endpoint is simply called `setGcmRegId` and only requires the registration ID as a payload, setting the ID on the currently logged in user.
+
+API Key users have no real function yet, but a simple API key authentication mechanism is in place. It is connected to AlarmAttendant objects, så in order to create an API key, there must already exist an AlarmAttendant with the proper role the user is intended to have. Creating the API key itself is then just a simple generator function in the `/attendants` administration panel.
+
+**ComponentReading Controller**
+
+
+
+**Location Controller**
+
+**IBM Controller**
 
 #### Models
 
