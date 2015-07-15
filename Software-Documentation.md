@@ -21,6 +21,7 @@
 - [Patient](#patient)
 - [Assessment](#assessment)
 - [Map](#map)
+- [Sensors](#sensors)
 - [Actions](#actions)
 - [WebSocket](#client-websocket)
 
@@ -394,7 +395,7 @@ Additionally, the module maintains the client side cache of alarms. In the brows
 - `.protected` The protected field indicates whether or not this alarm is eligible for modification.
 - `.selected` The selected field indicates whether or not the alarm is currently selected and highlighted.
 
-Some of the most importand prototype methods of the `Alarm` object are:
+Some of the most important prototype methods of the `Alarm` object are:
 
 - `.select()` This causes the alarm to be highlighted, and previous alarms to be deselected
 - `.deselect()` This causes the alarm to not be highlighted, and content areas to be cleared
@@ -405,9 +406,54 @@ Some of the most importand prototype methods of the `Alarm` object are:
 
 #### Patient
 
+The `Patient` module is responsible for all operations related to patients. This includes building the DOM elements that represent patient information, handling modals related to adding new patients or searching through existing patients, as well as rendering patient information, fetching previous patient alarms, and querying prospect patients based on callee address.
+
+The Patient module delegates some of it work to other modules, like for instance the loading of sensor data, which is performed by the `Assessment` module. The module also uses the `MapView` module's geolocation functionality during patient selection and when creating a new patient entry in the database.
+
+If the currently selected alarm is `clientSideCacheable`, changes to occurrence address will automatically be persisted in the client side cache, allowing selecting of other alarms temporarily without losing unsaved information.
+
 #### Assessment
 
+The `Assessment` module handles all dynamics of the assessment pane. This includes, but is not limited to, operations like:
+
+- Building the DOM elements for the radio buttons
+- Handling show/hide of the different assessment log labels
+- Rendering of field assessment data
+- Triggering sensor data loading (which is delegated to the `Sensors` module)
+- Protecting fields from modification if alarm is in protected mode
+- Client side persisting of current assessment, to allow temporarily selecting other alarms without losing unsaved changes
+
+The `Assessment` module utilizes two client side object types, namely `Assessment` and `NMI`. These provide `toString()` methods used in debugging, and maintain the current assessment state, allowing temporary selection of other alarms without losing unsaved data.
+
 #### Map
+
+The `MapView` module takes care of all dynamics related to the map view mode of the dashboard. It also exposes geolocation services, to allow the `Patient` module to verify new patient addresses, or to verify the occurrence address of an incident.
+
+The map has two modes, a regular mode which displays all incidents and field operators, and an assignment mode. In the latter mode, only the selected alarm location is displayed, and the option of assigning that alarm to a field operator is available.
+
+Interactions with the map is controller by different click listeners handled by the `MapView` module. The different interactions with the map view are:
+
+- Clicking anywhere on the map (that is not a marker) will reset the map view to the original state (either display all alarms or display current selected alarm only)
+- Clicking on a field operator marker will only display alarm markers that are assigned to that field operator. Additionally, it will display the queue of alarms assigned to that field operator in the map view sidebar.
+- Highlighting a field operator in the sidebar will trigger the exact same functionality as clicking on a field operator marker on the map, highlighting only alarms assigned to that field operator.
+- When in regular (view all alarms) mode, the assign buttons in the sidebar are disabled
+- When in active alarm assignment mode, a display box with relevant information of the currently selected alarm is visible in the sidebar
+- Closing the map without assignment (using the `Close Map` button) has no effect on alarm states.
+- Whenever a field operator is highlighted, periodic updating of locations is temporarily disabled
+
+This module also keeps a client side cache of alarms in JSON format (as they are sent from the back end), and field operator locations. There are two versions of each cache, one is used for keeping track of the data and markers that are currently being displayed, and one is for keeping track of the complete set returned from the database. The latter is used when resetting the map to its original state (when clicking a random location on the map).
+
+#### Sensors
+
+The `Sensors` module handles all dynamics of the sensor readings tab. These are:
+
+- Initialization of the Google Charts container
+- Fetching sensor data from a specific patient
+- Preprocessing the data into a Google Charts data table
+- Drawing the data
+- Starting and stopping automatic updating of the sensor reading chart
+
+Invocation of the `Sensors` module is performed from the `Patient` module, by calling `Patient.populatePatient(patient)` which in turn calls `Sensor.loadPatientSensor(patient.id)`.
 
 #### Actions
 
