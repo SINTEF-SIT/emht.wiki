@@ -377,6 +377,32 @@ This prevents the global scope from becoming cluttered with helper functions and
 
 #### Alarms
 
+The `Alarms` module is as previously stated the main JavaScript module in the EMTH application front end. It is responsible for initializing the remaining modules, after it has completed its own initialization tasks. A few examples of these tasks are.
+
+- Render the different HTML containers that are needed
+- Fetch user information about the currently logged in user
+- Fetch all open alarms
+- Bind modals
+- Bind mode switching between "my" alarms and "all" alarms in the left hand list.
+
+Additionally, the module maintains the client side cache of alarms. In the browser, alarms are received from the back end and used to create client side `Alarm` objects, which have a vast array of prototype methods to facilitate different operations and ease of access. An overview of some of the most important fields of the `Alarm` objects are:
+
+- `.data` The data field maintains the latest copy of the JSON data returned from the back end
+- `.state` The state is a string indicating which state the alarm is in (e.g `assigned`, `followup`, `finished` etc).
+- `.DOM` The DOM field (if set) keeps a reference to the DOM object the alarm is associated with. This field is actually just a jQuery selector of the alarm container, like for instance `$('#Alarm123')`, which allows use of all jQuery methods on the object.
+- `.id` The id field is a shorthand reference to the alarm id in the back end database
+- `.protected` The protected field indicates whether or not this alarm is eligible for modification.
+- `.selected` The selected field indicates whether or not the alarm is currently selected and highlighted.
+
+Some of the most importand prototype methods of the `Alarm` object are:
+
+- `.select()` This causes the alarm to be highlighted, and previous alarms to be deselected
+- `.deselect()` This causes the alarm to not be highlighted, and content areas to be cleared
+- `.isClientSideCacheable()` Checks whether or not it is OK to update the `.data` field of the alarm if an operator changes values in the dashboard
+- `.moveToAssigned()` Performs operations necessary to transfer an alarm from 'open' to 'assigned' state
+- `.moveToFollowup()` Performs operations necessary to transfer an alarm from 'assigned' to 'followup' state
+- `.update()` Performs a query to the back end, and updates the `.data` field with the freshly updated data, and triggers a callback function with the updated `Alarm` object.
+
 #### Patient
 
 #### Assessment
