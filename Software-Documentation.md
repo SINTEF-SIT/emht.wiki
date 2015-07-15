@@ -210,6 +210,8 @@ public static F.Promise<WS.Response> someMessage(AlarmAttendant fieldOperator, S
 }
 ```
 
+GCM is currently only used to notify the android application that a new alarm has been assigned, triggering the device to fetch alarm data from the back end server. There is no messaging going from the android device to the back end using GCM. Instead, this flow is covered by utilizing a synchronization adapter on the device, that have a series of regular `POST` requests in queue, ready to be sent when the device has internet connectivity.
+
 #### Controllers
 
 The controllers are the core logic handling components of the Play MVC framework. They handle incoming requests, perform validation and return HTTP responses.
