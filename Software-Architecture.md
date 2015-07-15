@@ -22,3 +22,8 @@
 - bootstrap 3.2.0 (webjar)
 - Google Maps JS API v3 (dynamically loaded from CDN)
 - Google Charts JS API v3 (dynamically loaded from CDN)
+
+
+## Main application features and flow
+
+The application itself is run as a Play Framework MVC application. For a detailed explanation of the workings of a Play Framework Application, see [Play Framework Docs](https://www.playframework.com/documentation/2.3.x/Home).
