@@ -468,3 +468,33 @@ All these actions check the alarm state before proceeding. The most important ch
 Additionally, when closing, the actions module asks operators for confirmation if they are attempting to close an alarm assigned to a mobile caretaker, that has not yet been reported as `finished` by the caretaker.
 
 #### Client WebSocket
+
+The `WebSocketManager` module on the client is responsible for listening for new web socket initiated actions, and triggering the appropriate response action in the dashboard. It connects to the back end when it's `init()` method is called.
+
+The structure of the JSON data that the websocket module is expecting is the following:
+
+```
+{
+  "action": "someAction",
+  "alarm": {
+    ...           // If it is an alarm related event/action
+  },  
+  "stats": {
+    ...           // If it is a stats related event/action
+  } 
+}
+```
+
+There are currently 9 different "actions" that the websocket module handles on the client side. These are:
+
+- `alarmNew` Which corresponds to the `ALARM_NEW` event in the back end
+- `alarmClosed` Which corresponds to the `ALARM_CLOSED` event in the back end
+- `alarmAssigned` Which corresponds to the `ALARM_ASSIGNED` event in the back end
+- `alarmDispatched` Which corresponds to the `ALARM_DISPATCHED` event in the back end
+- `alarmExternalFollowupNotify` Which corresponds to the ALARM_EXTERNAL_FOLLOWUP_NOTIFY` event in the backend
+- `alarmOpenExpired` Which corresponds to the `ALARM_OPEN_EXPIRED` event in the back end
+- `alarmResolutionExpired` Which corresponds to the `ALARM_RESOLUTION_EXPIRED` event in the back end
+- `alarmFinished` Which corresponds to the `ALARM_FINISHED` event in the back end
+- `monitorStatistics` Which corresponds to the `MONITOR_STATISTICS` event in the back end
+
+These actions creates new alarm instances, injects icons to the alarm list items if alarms have expired, injects finished and external notify icons if they are triggered, removes alarms if closed, and updates the statistics box in the lower left corner.
