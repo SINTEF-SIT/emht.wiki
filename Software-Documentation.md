@@ -352,11 +352,13 @@ var someModule = (function ($, otherDep) {
     /* Public methods */
     return {
         init: function () {
-            // Do initialization stuff here
+            // Methods in the publicly returned object literal
+            // can still access the private scope
+            SOME_FIELD = helperFunction()
         },
 
         doSomeAction: function () {
-            // Do some action
+            return SOME_FIELD;
         }
     }
 })(jQuery, someOtherDependency)
@@ -364,6 +366,11 @@ var someModule = (function ($, otherDep) {
 // Init our module and perform some action
 someModule.init()
 someModule.doSomeAction()
+
+// The below calls will not work, since they are not
+// a part of the publicly returned object literal
+someModule.SOME_FIELD // undefined
+someModule.helperFunction() // undefined is not a function
 ```
 
 This prevents the global scope from becoming cluttered with helper functions and other variables. In the EMHT application, the `alarmSelectTemplateScripts.scala.js` file contains the `Alarms` module, and is the main JavaScript module for the application. All other modules are initialized from the `Alarms` module's `init()` method.
