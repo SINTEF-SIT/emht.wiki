@@ -25,6 +25,8 @@
 - [Actions](#actions)
 - [WebSocket](#client-websocket)
 
+#### [JavaDoc](http://sintef-sit.github.io/emht/docs/)
+
 ### Overview
 
 The states described in [the state diagram](https://github.com/SINTEF-SIT/emht/wiki/app-description) are implicitly defined in the application. And they are all based on the alarm object. They start on the open/unassigned state when there is no attendant assigned to it. Then, it moves to the assigned state when someone is assigned to the alarm. It then, moves to follow-up when the alarm is set a dispatchingTime. And finally it is closed when the closingTime is set. 
