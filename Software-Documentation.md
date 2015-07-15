@@ -333,6 +333,41 @@ Below is a somewhat simplified activity flow from when an alarm arrives, to when
 
 ![Front End Activity Flow](https://raw.githubusercontent.com/SINTEF-SIT/emht/master/wiki_resources/frontend_flow.png)
 
+**Module structure**
+
+The client side JavaScript is structured into a set of separate files which contain modules. Each module follows the JS module pattern, which is a clever use of closures to simulate encapsulation and public/private behaviour.
+
+An example of a JavaScript module can be as follows:
+
+```
+var someModule = (function ($, otherDep) {
+    /* Private fields */
+    var SOME_FIELD = 2;
+
+    /* Private functions */
+    var helperFunction = function (argument) {
+        return 42;
+    }
+
+    /* Public methods */
+    return {
+        init: function () {
+            // Do initialization stuff here
+        },
+
+        doSomeAction: function () {
+            // Do some action
+        }
+    }
+})(jQuery, someOtherDependency)
+
+// Init our module and perform some action
+someModule.init()
+someModule.doSomeAction()
+```
+
+This prevents the global scope from becoming cluttered with helper functions and other variables. In the EMHT application, the `alarmSelectTemplateScripts.scala.js` file contains the `Alarms` module, and is the main JavaScript module for the application. All other modules are initialized from the `Alarms` module's `init()` method.
+
 #### Alarms
 
 #### Patient
