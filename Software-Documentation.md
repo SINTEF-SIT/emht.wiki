@@ -15,7 +15,7 @@
 - [Models](#models)
 - [Monitors](#monitors)
 
-#### Front end
+#### [Front end](#front-end-1)
 
 - [Alarms](#alarms)
 - [Patient](#patient)
