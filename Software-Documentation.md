@@ -457,4 +457,14 @@ Invocation of the `Sensors` module is performed from the `Patient` module, by ca
 
 #### Actions
 
+The `Actions` module is responsible for three main actions, in addition to simulating sending data to third party entities, or simulating phone calls. These main actions are:
+
+- `Actions.getUpdatedAlarmFromPage()` Reads the values of occurrence address and notes, and adds it to the active alarm
+- `Actions.saveAndFollowupAtClosing(payload)` Persists the alarm state to the back end database. If payload is provided, and it is of type `mobileCareTaker`, it means that the operation is a mobile caretaker assignment and the field is updated before being sent.
+- `Actions.closeCaseAtClosing()` Tells the back end that the alarm is to be closed
+
+All these actions check the alarm state before proceeding. The most important checks are if there is any active alarm at all, and if the alarm is protected.
+
+Additionally, when closing, the actions module asks operators for confirmation if they are attempting to close an alarm assigned to a mobile caretaker, that has not yet been reported as `finished` by the caretaker.
+
 #### Client WebSocket
