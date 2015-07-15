@@ -6,10 +6,11 @@
 
 #### Back end
 
+- Java >= 7
+- Play framework
 - javaJdbc (SBT package)
 - EBean (SBT package)
 - cache (SBT package)
-- Play framework
 
 #### Front end
 
