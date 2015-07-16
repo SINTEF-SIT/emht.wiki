@@ -19,7 +19,7 @@ Currently requires authentication/authorization: **NO**
 
 REQUEST
 ```
-GET /pastAlarmsFromCalle/:calleeId
+GET /pastAlarmsFromCalle/33
 ```
 
 RESPONSE
@@ -41,6 +41,35 @@ Content-Type: application/json; charset=utf-8
       "type":"phone",
       "notes":null
     },
+  ]
+}
+```
+
+**/pastAlarmsFromPatient/:patientId**
+
+Retrieve an array of all past alarms for a specific patient
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /pastAlarmsFromPatient/5
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 80
+
+{
+  "alarmArray": [
+    {
+      "day":"16/07 2015",
+      "hour":"13:32",
+      "type":"phone",
+      "notes":null
+    }
   ]
 }
 ```
