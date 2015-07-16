@@ -1,1 +1,1 @@
-[JavaDoc](https://sintef-sit.github.io/emht/docs/)
+[JavaDoc](https://sintef-sit.github.io/emht/docs/) | [[Software Architecture | Software-Architecture]] | [[Software Documentation | Software-Documentation]]
