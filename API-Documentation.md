@@ -92,6 +92,9 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
+  "username": "john",
+  "userId": 3,
+  "role": 0,
   "alarms": [
     {
       "id": 33,
