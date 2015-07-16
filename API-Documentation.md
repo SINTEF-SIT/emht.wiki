@@ -163,6 +163,94 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+**/alarm/allOpen**
+
+Retrieve an array of all the alarms that are currently open (non-closed)
+in the system, both assigned to currently logged in user, as well as other operators.
+
+Currently requires authentication/authorization: **YES**
+Requires logged in state, and minimum access level is `API_MEDIUM`
+
+REQUEST
+```
+GET /alarm/allOpen
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "total": 1,
+  "alarms": [
+    {
+      "id": 33,
+      "occuranceAddress": null,
+      "latitude": null,
+      "longitude": null,
+      "notes": null,
+      "type": "phone",
+      "expired": false,
+      "openingTime": "2015-07-16T13:31:06+0200",
+      "dispatchingTime": null,
+      "closingTime": null,
+      "finished": false,
+      "callee": {
+          "id": 33,
+          "name": "Jacob Larsen",
+          "phoneNumber": "41233133",
+          "address": "Strindveien 14"
+      },
+      "patient": {
+          "id": 5,
+          "name": "Jacob Larsen",
+          "address": "Strindveien 14, Trondheim",
+          "latitude": 63.4173661,
+          "longitude": 10.4117599,
+          "age": 28,
+          "phoneNumber": "41233133",
+          "personalNumber": "11078618764",
+          "obs": null
+      },
+      "attendant": {
+          "id": 3,
+          "username": "john",
+          "role": 0,
+          "gcmRegId": null
+      },
+      "mobileCareTaker": null,
+      "assessment": {
+          "id": 33,
+          "sensorsChecked": false,
+          "patientInformationChecked": false,
+          "nmi": {
+              "id": 33,
+              "conscious": null,
+              "breathing": null,
+              "movement": null,
+              "standing": null,
+              "talking": null
+          }
+      },
+      "fieldAssessment": {
+          "id": 34,
+          "sensorsChecked": false,
+          "patientInformationChecked": false,
+          "nmi": {
+              "id": 34,
+              "conscious": null,
+              "breathing": null,
+              "movement": null,
+              "standing": null,
+              "talking": null
+          }
+      }
+    }
+  ]
+}
+```
+
 ### Callee
 
 ### Patient
