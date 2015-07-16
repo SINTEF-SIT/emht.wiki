@@ -14,5 +14,5 @@ This wiki includes the following documentation:
 
 [[Software Documentation | Software-Documentation]]
 
-[[API Documentation | Api-Documentation]]
+[[API Documentation | API-Documentation]]
 
