@@ -1515,6 +1515,41 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+**/location/report**
+
+Update the current location of a field operator by providing `latitude` and `longitude` coordinates in
+the request body. This endpoint uses the currently logged in user to determine which field operator
+to attatch the `FielOperatorLocation` instance to.
+
+For development and debugging purposes, it is possible to use this endpoint without having an
+active logged in session
+
+Currently requires authentication/authorization: **YES/NO** Requires either an active logged in user,
+or a provided `fieldOperator` field carrying the ID of the field operator.
+
+REQUEST
+```
+POST /location/report
+
+{
+  "latitude":63.41972,
+  "longitude":10.4224,
+  "fieldOperator":4       // Optional. Only used for development and debugging
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "latitude":63.41972,
+  "longitude":10.4224,
+  "timestamp: "2015-07-17T12:10:12+0200"
+}
+```
+
 ### Attendants
 
 ### Component
