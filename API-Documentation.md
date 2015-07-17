@@ -1722,8 +1722,8 @@ Content-Type: application/json; charset=UTF-8
   "eventId": "0caef425-0883-4066-82eb-541f34d64f3e",
   "time":"25/02/2014-09:44:05",
   "misbehaviourTypeId":" "LateAssignment",
-  "affectedAssetType": "1",
-  "affectedAssetId": "phone"
+  "affectedAssetType": "phone",
+  "affectedAssetId": "1"
 }
 ```
 
