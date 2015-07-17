@@ -516,7 +516,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-**/alarm/:id/setPatient**
+**/alarm/:id/finish**
 
 Flag an alarm as being finished. This indicates that a mobile caretaker has completed his/her field
 assessment, stored in in the backend, and the alarm is now ready to be closed by an operator.
@@ -602,6 +602,153 @@ Content-Type: application/json; charset=utf-8
           "talking": null
       }
   }
+}
+```
+
+**/alarm**
+
+Create a new alarm incident by providing basic callee information. This endpoint does not use `JSON`,
+hence the request body is a regular form post using `x-www-form-urlencoded` content type. The reponse
+however still uses `JSON` to represent the newly created object.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /alarm
+Content-Type: application/x-www-form-urlencoded
+
+name=Jacob%20Larsen&phoneNumber=41233133&address=Strindveien%2014
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id": 33,
+  "occuranceAddress": null,
+  "latitude": null,
+  "longitude": null,
+  "notes": null,
+  "type": "phone",
+  "expired": false,
+  "openingTime": "2015-07-16T13:31:06+0200",
+  "dispatchingTime": null,
+  "closingTime": null,
+  "finished": false,
+  "callee": {
+      "id": 33,
+      "name": "Jacob Larsen",
+      "phoneNumber": "41233133",
+      "address": "Strindveien 14"
+  },
+  "patient": null,
+  "attendant": null,
+  "mobileCareTaker": null,
+  "assessment": {
+      "id": 33,
+      "sensorsChecked": false,
+      "patientInformationChecked": false,
+      "nmi": {
+          "id": 33,
+          "conscious": null,
+          "breathing": null,
+          "movement": null,
+          "standing": null,
+          "talking": null
+      }
+  },
+  "fieldAssessment": {
+      "id": 34,
+      "sensorsChecked": false,
+      "patientInformationChecked": false,
+      "nmi": {
+          "id": 34,
+          "conscious": null,
+          "breathing": null,
+          "movement": null,
+          "standing": null,
+          "talking": null
+      }
+  }
+}
+```
+
+**/alarm/assign**
+
+Assign an alarm to the currently logged in operator. This endpoint uses the session cookie to determine
+which operator to set as the value of the `attendant` field on the alarm.
+
+Currently requires authentication/authorization: **YES**
+Requires logged in state, and minimum access level is `API_MEDIUM`
+
+REQUEST
+```
+POST /alarm/assign
+Content-Type: application/json; charset=UTF-8
+
+{"alarmId": 33}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id": 33,
+  "occuranceAddress": "Ilsvika 4, Trondheim",
+  "latitude": 63.4317,
+  "longitude": 10.364463,
+  "notes": null,
+  "type": "phone",
+  "expired": false,
+  "openingTime": "2015-07-16T13:31:06+0200",
+  "dispatchingTime": null,
+  "closingTime": null,
+  "finished": false,
+  "callee": {
+      "id": 33,
+      "name": "Jacob Larsen",
+      "phoneNumber": "41233133",
+      "address": "Strindveien 14"
+  },
+  "patient": null,
+  "attendant": {
+      "id": 3,
+      "username": "john",
+      "role": 0,
+      "gcmRegId": null
+  },
+  "mobileCareTaker": null,
+  "assessment": {
+      "id": 33,
+      "sensorsChecked": false,
+      "patientInformationChecked": false,
+      "nmi": {
+          "id": 33,
+          "conscious": null,
+          "breathing": null,
+          "movement": null,
+          "standing": null,
+          "talking": null
+      }
+  },
+  "fieldAssessment": {
+      "id": 34,
+      "sensorsChecked": false,
+      "patientInformationChecked": false,
+      "nmi": {
+          "id": 34,
+          "conscious": null,
+          "breathing": null,
+          "movement": null,
+          "standing": null,
+          "talking": null
+      }
+   }
 }
 ```
 
