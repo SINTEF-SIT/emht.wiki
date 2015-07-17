@@ -1098,7 +1098,169 @@ Content-Type: application/json; charset=utf-8
 
 ### Callee
 
+**/calee/:alarmId**
+
+Retrieve callee information by providing an alarm ID.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /callee/33
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id": 3,
+  "name": "Jacob Larsen",
+  "phoneNumber": "41233133",
+  "address": "Strindveien 14"
+}
+```
+
 ### Patient
+
+**/prospectPatient/:alarmId**
+
+Retrieve an array of prospect patients (based on address from callee registered to the alarm).
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /prospectPatient/33
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "patients": [
+    {
+      "id": 5,
+      "name": "Jacob Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 28,
+      "phoneNumber": "41233133",
+      "personalNumber": "11078618764",
+      "obs": null
+    },
+    {
+      "id": 6,
+      "name": "Frida Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 27,
+      "phoneNumber": "93433133",
+      "personalNumber": "110787136136",
+      "obs": null
+    }
+  ]
+}
+```
+
+**/patient/new**
+
+Create and store a new patient object in the database by providing the complete patient object
+as `JSON` in the request body.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /patient/new
+Content-Type: application/json; charset=UTF-8
+
+{
+  "id": 7,
+  "name": "Stina Larsen",
+  "address": "Strindveien 14, Trondheim",
+  "latitude": 63.4173661,
+  "longitude": 10.4117599,
+  "age": 10,
+  "phoneNumber": "93433133",
+  "personalNumber": "120305616146",
+  "obs": null
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id": 7,
+  "name": "Stina Larsen",
+  "address": "Strindveien 14, Trondheim",
+  "latitude": 63.4173661,
+  "longitude": 10.4117599,
+  "age": 10,
+  "phoneNumber": "93433133",
+  "personalNumber": "120305616146",
+  "obs": null
+}
+```
+
+**/patient/search**
+
+Perform a search of the patient database based on a query string. The `Patient` table in the database is
+then queried on the `name`, `address` and `phoneNumber` fields, looking for a string subset match. The `Unknown` patient object (ID 1) is _NOT_ returned in this query.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /patient/search
+Content-Type: application/json; charset=UTF-8
+
+{
+  "query": "strindveien"
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "total": 2,
+  "results": [
+    {
+      "id": 5,
+      "name": "Jacob Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 28,
+      "phoneNumber": "41233133",
+      "personalNumber": "11078618764",
+      "obs": null
+    },
+    {
+      "id": 6,
+      "name": "Frida Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 27,
+      "phoneNumber": "93433133",
+      "personalNumber": "110787136136",
+      "obs": null
+    }
+  ]
+}
+```
 
 ### Location
 
