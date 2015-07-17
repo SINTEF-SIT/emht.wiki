@@ -1007,6 +1007,95 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+**/alarm/:id/notifyFollowup**
+
+Signal that an alarm has been followed up and completed by an external entity, and that the alarm
+now can either be closed, or dispatched to another entity. The only required field is the `notes`
+field, which can be an empty string if no additional notes are to be appended to the alarm.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /alarm/33/notifyFollowup
+Content-Type: application/json; charset=UTF-8
+
+{
+  "notes": "No injury, false alarm."
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id": 33,
+  "occuranceAddress": "Ilsvika 4, Trondheim",
+  "latitude": 63.4317,
+  "longitude": 10.364463,
+  "notes": "2015-07-16T14:02:18+0200 [Police]\nNo injury, false alarm.\n",
+  "type": "phone",
+  "expired": false,
+  "openingTime": "2015-07-16T13:31:06+0200",
+  "dispatchingTime": "2015-07-16T13:32:06+0200",
+  "closingTime": null,
+  "finished": false,
+  "callee": {
+      "id": 33,
+      "name": "Jacob Larsen",
+      "phoneNumber": "41233133",
+      "address": "Strindveien 14"
+  },
+  "patient": {
+      "id": 5,
+      "name": "Jacob Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 28,
+      "phoneNumber": "41233133",
+      "personalNumber": "11078618764",
+      "obs": null
+  },
+  "attendant": {
+      "id": 3,
+      "username": "john",
+      "role": 0,
+      "gcmRegId": null
+  },
+  "mobileCareTaker": null,
+  "assessment": {
+      "id": 34,
+      "sensorsChecked": true,
+      "patientInformationChecked": true,
+      "nmi": {
+          "id": 34,
+          "conscious": true,
+          "breathing": true,
+          "movement": true,
+          "standing": true,
+          "talking": true
+      }
+   }
+  },
+  "fieldAssessment": {
+      "id": 34,
+      "sensorsChecked": true,
+      "patientInformationChecked": true,
+      "nmi": {
+          "id": 34,
+          "conscious": true,
+          "breathing": true,
+          "movement": true,
+          "standing": true,
+          "talking": true
+      }
+   }
+}
+```
+
 ### Callee
 
 ### Patient
