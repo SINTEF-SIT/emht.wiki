@@ -1552,8 +1552,209 @@ Content-Type: application/json; charset=utf-8
 
 ### Attendants
 
+**/attendants/setGcmRegId**
+
+Sets the Google Cloud Messaging Registration ID of an android device to a field operator.
+This endpoint uses the currently logged in user to determine which `AlarmAttendant` object to
+attach the registration ID to.
+
+Currently requires authentication/authorization: **YES** Requires an active logged in user.
+
+REQUEST
+```
+POST /attendants/setGcmRegId
+
+{
+  "gcmRegId": "Xxz-AbcDeFgHijklMnopQrstuVwxYz"
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+ "id":3,
+ "username":"Karin",
+ "role":3,
+ "gcmRegId": "Xxz-AbcDeFgHijklMnopQrstuVwxYz"
+}
+```
+
 ### Component
+
+**/component/startSimulator**
+
+Starts a sensor simulator that is currently hard-coded to generate vital signs statistics from a sensor
+belonging to patient `Berit Nilsen`. Please note that calling this endpoint multiple times will start
+multiple sensor simulators and generate a lot of entries. Use `/component/stopSimulator` to stop them again.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /component/startSimulator
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: text/plain
+
+Sensor Simulator started on Sensor ID 2 (Patient Berit Nilsen)
+```
+
+**/component/stopSimulator**
+
+Stops all simulator instances invoced by calling the `/component/startSimulator` endpoint.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /component/stopSimulator
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: text/plain
+
+Simulator stopped. All generators cancelled.
+```
+
+**/component/:patientId**
+
+Retrieve all component readings (Maximum returned entries are 50, and can be configured by changing the `MAX_READINGS` field in the `ComponentReadingController` class) for a particular patient.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /component/5
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "total":50,
+  "type":"vitals",
+  "readings": [ 
+    {
+      "id":112,
+      "readingType": "diastolicPressure",
+      "date":"2015-07-17T13:23:01+0200",
+      "value":82.27697876801003,
+      "component": {
+        "id":2
+      }
+    },
+    {
+      "id":111,
+      "readingType":"systolicPressure",
+      "date":"2015-07-17T13:23:00+0200",
+      "value":110.688007350911,
+      "component": {
+        "id":2
+      }
+    },
+    ...
+  ]
+}
+```
+
+**/component**
+
+Insert a new component / sensor reading for a particular sensor.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /component
+Content-Type: application/json; charset=UTF-8
+
+{
+  "readingType": "diastolicPressure",
+  "date":"2015-07-17T13:23:01+0200",
+  "value":82.27697876801003,
+  "component": {
+    "id":2
+  }
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id":112,
+  "readingType": "diastolicPressure",
+  "date":"2015-07-17T13:23:01+0200",
+  "value":82.27697876801003,
+  "component": {
+    "id":2
+  }
+}
+```
 
 ### Monitor
 
+**/monitor/external/ibm/reportTWBehaviour**
+
+This endpoint is used by the IBM external monitor to report notifications of late assignments or resolutions of alarm incidents. These API calls will trigger either an `ALARM_OPEN_EXPIRED` or `ALARM_RESOLUTION_EXPIRED` event, based on the value of the `misbehaviourTypeId` field.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /monitor/external/ibm/reportTWBehaviour
+Content-Type: application/json; charset=UTF-8
+
+{
+  "eventName": "EMHTUnavailable",
+  "eventId": "0caef425-0883-4066-82eb-541f34d64f3e",
+  "time":"25/02/2014-09:44:05",
+  "misbehaviourTypeId":" "LateAssignment",
+  "affectedAssetType": "1",
+  "affectedAssetId": "phone"
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Length: 0
+```
+
 ### Current user
+
+**/me**
+
+This endpoint returns the user object of the currently logged in user.
+
+Currently requires authentication/authorization: **YES** Requires a logged in user.
+
+REQUEST
+```
+GET /me
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+ "id":3,
+ "username":"Karin",
+ "role":3,
+ "gcmRegId": "AbC-defgHijKlmnoPqrstUvWxYz"
+}
+```
