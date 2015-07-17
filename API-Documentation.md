@@ -682,7 +682,7 @@ Assign an alarm to the currently logged in operator. This endpoint uses the sess
 which operator to set as the value of the `attendant` field on the alarm.
 
 Currently requires authentication/authorization: **YES**
-Requires logged in state, and minimum access level is `API_MEDIUM`
+Requires logged in state, and minimum access level is `ATTENDANT`
 
 REQUEST
 ```
@@ -749,6 +749,261 @@ Content-Type: application/json; charset=utf-8
           "talking": null
       }
    }
+}
+```
+
+**/alarm/close**
+
+Close an alarm. This endpoint only requires the fields specified in the request body, but the
+client application sends the entire alarm object nonetheless.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /alarm/close
+Content-Type: application/json; charset=UTF-8
+
+{
+  "id": 33,
+  "occurranceAddress": "Ilsvika 4, Trondheim",
+  "notes": "someNotes",
+  "patient": {
+    "id": 5
+  }
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id": 33,
+  "occuranceAddress": "Ilsvika 4, Trondheim",
+  "latitude": 63.4317,
+  "longitude": 10.364463,
+  "notes": "someNotes",
+  "type": "phone",
+  "expired": false,
+  "openingTime": "2015-07-16T13:31:06+0200",
+  "dispatchingTime": 2015-07-16T13:32:06+0200,
+  "closingTime": 2015-07-16T14:31:06+0200,
+  "finished": true,
+  "callee": {
+      "id": 33,
+      "name": "Jacob Larsen",
+      "phoneNumber": "41233133",
+      "address": "Strindveien 14"
+  },
+  "patient": {
+      "id": 5,
+      "name": "Jacob Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 28,
+      "phoneNumber": "41233133",
+      "personalNumber": "11078618764",
+      "obs": null
+  },
+  "attendant": {
+      "id": 3,
+      "username": "john",
+      "role": 0,
+      "gcmRegId": null
+  },
+  "mobileCareTaker": null,
+  "assessment": {
+      "id": 33,
+      "sensorsChecked": false,
+      "patientInformationChecked": false,
+      "nmi": {
+          "id": 33,
+          "conscious": null,
+          "breathing": null,
+          "movement": null,
+          "standing": null,
+          "talking": null
+      }
+  },
+  "fieldAssessment": {
+      "id": 34,
+      "sensorsChecked": true,
+      "patientInformationChecked": true,
+      "nmi": {
+          "id": 34,
+          "conscious": true,
+          "breathing": true,
+          "movement": true,
+          "standing": true,
+          "talking": true
+      }
+   }
+}
+```
+
+**/alarm/saveAndFollowup**
+
+Save and followup an alarm. This operation is used when simulating that the alarm has been dispatched
+to an external entity, or when the alarm is assigned to a mobile caretaker, or just if an operator
+is appending additional notes to the alarm. The client sends the entire alarm object as the request
+body. In this case, `notes` from the request body are appended to the `notes` field already in the database.
+
+The dispatched time is set upon calling this endpoint. If the `mobileCareTaker` field is set,
+it will trigger a an event sending a Google Cloud Messaging notification to the android device registered
+to that caretaker.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+POST /alarm/saveAndFollowup
+Content-Type: application/json; charset=UTF-8
+
+{
+  "id": 33,
+  "occuranceAddress": "Ilsvika 4, Trondheim",
+  "latitude": 63.4317,
+  "longitude": 10.364463,
+  "notes": "Might be false alarm",
+  "type": "phone",
+  "expired": false,
+  "openingTime": "2015-07-16T13:31:06+0200",
+  "dispatchingTime": null,
+  "closingTime": null,
+  "finished": false,
+  "callee": {
+      "id": 33,
+      "name": "Jacob Larsen",
+      "phoneNumber": "41233133",
+      "address": "Strindveien 14"
+  },
+  "patient": {
+      "id": 5,
+      "name": "Jacob Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 28,
+      "phoneNumber": "41233133",
+      "personalNumber": "11078618764",
+      "obs": null
+  },
+  "attendant": {
+      "id": 3,
+      "username": "john",
+      "role": 0,
+      "gcmRegId": null
+  },
+  "mobileCareTaker": {
+      "id": 6,
+      "username": "mary",
+      "role": 4,
+      "gcmRegId": "AAz-abd63dubuf13f8n8fa8gb8a"
+  },
+  "assessment": {
+      "id": 33,
+      "sensorsChecked": true,
+      "patientInformationChecked": true,
+      "nmi": {
+          "id": 33,
+          "conscious": true,
+          "breathing": true,
+          "movement": true,
+          "standing": true,
+          "talking": true
+      }
+  },
+  "fieldAssessment": {
+      "id": 34,
+      "sensorsChecked": false,
+      "patientInformationChecked": false,
+      "nmi": {
+          "id": 34,
+          "conscious": null,
+          "breathing": null,
+          "movement": null,
+          "standing": null,
+          "talking": null
+      }
+   }
+}
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id": 33,
+  "occuranceAddress": "Ilsvika 4, Trondheim",
+  "latitude": 63.4317,
+  "longitude": 10.364463,
+  "notes": "2015-07-16T13:32:34+0200 [john]:\nMight be false alarm\n",
+  "type": "phone",
+  "expired": false,
+  "openingTime": "2015-07-16T13:31:06+0200",
+  "dispatchingTime": "2015-07-16T13:32:34+0200",
+  "closingTime": null,
+  "finished": false,
+  "callee": {
+      "id": 33,
+      "name": "Jacob Larsen",
+      "phoneNumber": "41233133",
+      "address": "Strindveien 14"
+  },
+  "patient": {
+      "id": 5,
+      "name": "Jacob Larsen",
+      "address": "Strindveien 14, Trondheim",
+      "latitude": 63.4173661,
+      "longitude": 10.4117599,
+      "age": 28,
+      "phoneNumber": "41233133",
+      "personalNumber": "11078618764",
+      "obs": null
+  },
+  "attendant": {
+      "id": 3,
+      "username": "john",
+      "role": 0,
+      "gcmRegId": null
+  },
+  "mobileCareTaker": {
+      "id": 6,
+      "username": "mary",
+      "role": 4,
+      "gcmRegId": "AAz-abd63dubuf13f8n8fa8gb8a"
+  },
+  "assessment": {
+      "id": 33,
+      "sensorsChecked": true,
+      "patientInformationChecked": true,
+      "nmi": {
+          "id": 33,
+          "conscious": true,
+          "breathing": true,
+          "movement": true,
+          "standing": true,
+          "talking": true
+      }
+  },
+  "fieldAssessment": {
+      "id": 34,
+      "sensorsChecked": false,
+      "patientInformationChecked": false,
+      "nmi": {
+          "id": 34,
+          "conscious": null,
+          "breathing": null,
+          "movement": null,
+          "standing": null,
+          "talking": null
+      }
+  }
 }
 ```
 
