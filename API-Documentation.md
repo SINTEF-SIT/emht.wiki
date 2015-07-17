@@ -1453,6 +1453,68 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+**/location/:userId**
+
+Retrieve all location records for a particular user. This endpoint is not currently being used, as
+it is more relevant to know the `/location/:userId/current` response.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /location/3
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id":3,
+  "username":
+  "Karin",
+  "locations": [
+    {
+      "latitude":63.42072,
+      "longitude":10.4234,
+      "timestamp":"2015-07-17T12:19:49+0200"
+    },
+    {
+      "latitude":63.41972,
+      "longitude":10.4224,
+      "timestamp":"2015-07-17T12:09:49+0200"
+    }
+  ]
+}
+```
+
+**/location/:userId/current**
+
+Retrieve current location records a particular user. This endpoint wraps an `assignedAlarms` array onto the `fieldOperatorLocation` objects aswell for rendering of alarm queues in the client `MapView`.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /location/4/current
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "latitude":63.41972,
+  "longitude":10.4224,
+  "timestamp":"2015-07-17T12:10:12+0200",
+  "username":"Julio",
+  "id":4,
+  "assignedAlarms":[]
+}
+```
+
 ### Attendants
 
 ### Component
