@@ -1264,6 +1264,195 @@ Content-Type: application/json; charset=utf-8
 
 ### Location
 
+**/location**
+
+Retrieve all location records for all field operators, regardless of age. NOTE (This query can take
+a bit of time depending on the size of the complete locationhistory). It is not currently used by the clients, as it is more relevant to know the `/location/current` response.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /location
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+ "total":2,
+ "fieldOperators": [
+   {
+    "id":3,
+    "username":"Karin",
+    "locations": [
+      {
+        "latitude":63.41972,
+        "longitude":10.4224,
+        "timestamp":"2015-07-17T12:09:49+0200"
+      }
+    ]
+   },
+   {
+    "id":4,
+    "username":"Julio",
+    "locations": [
+      {
+        "latitude":63.41972,
+        "longitude":10.4224,
+        "timestamp":"2015-07-17T12:10:12+0200"
+      }
+    ]
+   }
+ ]
+}
+```
+
+**/location/:userId**
+
+Retrieve all location records for a particular user. This endpoint is not currently being used, as
+it is more relevant to know the `/location/:userId/current` response.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /location/3
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "id":3,
+  "username":
+  "Karin",
+  "locations": [
+    {
+      "latitude":63.42072,
+      "longitude":10.4234,
+      "timestamp":"2015-07-17T12:19:49+0200"
+    },
+    {
+      "latitude":63.41972,
+      "longitude":10.4224,
+      "timestamp":"2015-07-17T12:09:49+0200"
+    }
+  ]
+}
+```
+
+**/location/current**
+
+Retrieve current location records for all users. This endpoint wraps an `assignedAlarms` array onto the `fieldOperatorLocation` objects aswell for rendering of alarm queues in the client `MapView`.
+
+Currently requires authentication/authorization: **NO**
+
+REQUEST
+```
+GET /location/current
+```
+
+RESPONSE
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+ "total":2,
+ "users":[
+  {
+   "latitude":63.41972,
+   "longitude":10.4224,
+   "timestamp":"2015-07-17T12:09:49+0200",
+   "id":3,"username":"Karin",
+   "assignedAlarms": [
+    {
+     "id":1,
+     "occuranceAddress":"Ilsvika 4, Trondheim",
+     "latitude":63.43170000000001,
+     "longitude":10.364463300000011,
+     "notes":null,
+     "type":"phone",
+     "expired":false,
+     "openingTime":"2015-07-17T08:43:28+0200",
+     "dispatchingTime":"2015-07-17T12:32:38+0200",
+     "closingTime":null,
+     "finished":false,
+     "callee":{
+      "id":3,
+      "name":"Jacob Larsen",
+      "phoneNumber":"41233133",
+      "address":"Strindveien 14"
+     },
+     "patient":{
+      "id":5,
+      "name":"Jacob Larsen",
+      "address":"Strindveien 14, Trondheim",
+      "latitude":63.4173661,
+      "longitude":10.4117599,
+      "age":28,
+      "phoneNumber":"41233133",
+      "personalNumber":"11078618764",
+      "obs":null
+     },
+     "attendant":{
+      "id":1,
+      "username":"john",
+      "role":0,
+      "gcmRegId":null
+     },
+     "mobileCareTaker":{
+      "id":3,
+      "username":"Karin",
+      "role":3,
+      "gcmRegId":null
+     },
+     "assessment":{
+      "id":1,
+      "sensorsChecked":false,
+      "patientInformationChecked":false,
+      "nmi":{
+       "id":1,
+       "conscious":null,
+       "breathing":null,
+       "movement":null,
+       "standing":null,
+       "talking":null
+      }
+     },
+     "fieldAssessment":{
+      "id":2,
+      "sensorsChecked":false,
+      "patientInformationChecked":false,
+      "nmi":{
+       "id":2,
+       "conscious":null,
+       "breathing":null,
+       "movement":null,
+       "standing":null,
+       "talking":null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "latitude":63.41972,
+   "longitude":10.4224,
+   "timestamp":"2015-07-17T12:10:12+0200",
+   "id":4,
+   "username":"Julio",
+   "assignedAlarms":[]
+  }
+ ]
+}
+```
+
 ### Attendants
 
 ### Component
