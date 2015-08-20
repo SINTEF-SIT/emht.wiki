@@ -330,6 +330,8 @@ The IBM Monitor is configurable from the configuration file `application.conf` w
 - `monitor.external.ibm.endpoint` (Endpoint of the monitor e.g /someEndpoint/reportTWBehaviour)
 - `monitor.external.ibm.timeout` (Timeout in milliseconds when sending POST request to IBM system)
 
+The monitor used is set directly on the code on the onStart method of the core.Global class.
+
 To implement a new custom monitor, simply extend the `AbstractMonitor` class, and swap out either the `IBMMonitor` or `LocalMonitor` in `Global`'s `onStart()` method, and register the new monitor as an event listener to the `EventHandler`.
 
 ### Front end
